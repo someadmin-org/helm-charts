@@ -1,5 +1,37 @@
 apiVersion: v1
 entries:
+  extra-objects:
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/extra-objects
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/extra-objects
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    created: "2026-12-23T12:10:43.938333094Z"
+    description: Creates any Kubernetes resources you define in the values file, for
+      things other charts have no option for.
+    digest: b8867f0182447a940ef9c80411ec4d10f1abd1d73ce30b38075c951e57a81dfa
+    home: https://someadmin.com/helm-charts/extra-objects
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - extra-objects
+    - raw
+    - manifests
+    - resources
+    - someadmin
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: extra-objects
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/extra-objects-1.0.0/extra-objects-1.0.0.tgz
+    version: 1.0.0
   jellyfin:
   - annotations:
       artifacthub.io/licenses: MIT
@@ -350,4 +382,4 @@ entries:
     urls:
     - https://github.com/someadmin-org/helm-charts/releases/download/sonarr-1.0.0/sonarr-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-23T09:02:50.901672021Z"
+generated: "2026-12-23T12:10:43.938350771Z"

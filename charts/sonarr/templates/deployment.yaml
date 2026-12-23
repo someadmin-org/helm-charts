@@ -6,6 +6,10 @@ metadata:
     {{- include "sonarr.labels" . | nindent 4 }}
 spec:
   replicas: 1
+  {{- with .Values.strategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "sonarr.selectorLabels" . | nindent 6 }}

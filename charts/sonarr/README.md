@@ -1,6 +1,6 @@
 # sonarr
 
-![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.0.5](https://img.shields.io/badge/AppVersion-4.0.5-informational?style=flat-square)
+![Version: 1.0.2](https://img.shields.io/badge/Version-1.0.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.0.5](https://img.shields.io/badge/AppVersion-4.0.5-informational?style=flat-square)
 
 ![Sonarr](https://wiki.servarr.com/assets/sonarr/logos/128.png)
 
@@ -17,7 +17,7 @@ Sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users. It can moni
 ## Source Code
 
 * <https://github.com/someadmin-org/helm-charts>
-* <https://sonarr.video/>
+* <https://sonarr.tv/>
 * <https://github.com/Sonarr/Sonarr>
 * <https://docs.linuxserver.io/images/docker-sonarr/>
 
@@ -65,12 +65,13 @@ Kubernetes: `>=1.19.0-0`
 | securityContext | object | `{}` |  |
 | service.annotations | object | `{}` |  |
 | service.labels | object | `{}` |  |
-| service.port | int | `7878` |  |
+| service.port | int | `8989` |  |
 | service.type | string | `"ClusterIP"` |  |
 | serviceAccount.annotations | object | `{}` |  |
 | serviceAccount.automount | bool | `true` |  |
 | serviceAccount.create | bool | `false` |  |
 | serviceAccount.name | string | `""` |  |
+| strategy | object | `{}` |  |
 | tolerations | list | `[]` |  |
 | volumeMounts | list | `[]` |  |
 | volumes | list | `[]` |  |

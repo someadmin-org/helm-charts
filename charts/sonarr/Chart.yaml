@@ -2,7 +2,7 @@ apiVersion: v2
 name: sonarr
 description: Sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.
 appVersion: "4.0.5"
-version: 1.0.0
+version: 1.0.2
 kubeVersion: ">=1.19.0-0"
 home: https://someadmin.com/helm-charts/sonarr
 icon: https://someadmin.com/images/someadmin-logo.png

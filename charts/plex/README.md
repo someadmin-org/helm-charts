@@ -1,6 +1,6 @@
 # plex
 
-![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.43.6](https://img.shields.io/badge/AppVersion-1.43.6-informational?style=flat-square)
+![Version: 1.0.2](https://img.shields.io/badge/Version-1.0.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.43.6](https://img.shields.io/badge/AppVersion-1.43.6-informational?style=flat-square)
 
 Plex Media Server organises your films, TV, music and photos and streams them from a dedicated server to apps on phones, TVs, browsers and other devices.
 
@@ -72,6 +72,7 @@ Kubernetes: `>=1.19.0-0`
 | serviceAccount.automount | bool | `true` |  |
 | serviceAccount.create | bool | `false` |  |
 | serviceAccount.name | string | `""` |  |
+| strategy | object | `{}` |  |
 | tolerations | list | `[]` |  |
 | volumeMounts | list | `[]` |  |
 | volumes | list | `[]` |  |

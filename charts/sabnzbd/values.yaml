@@ -28,6 +28,12 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name: ""
 
+# Deployment strategy, the Kubernetes default (RollingUpdate) is used when empty.
+# Recreate stops the old pod before starting the new one, so two pods never share the config volume.
+strategy:
+  {}
+  # type: Recreate
+
 podAnnotations: {}
 podLabels: {}
 

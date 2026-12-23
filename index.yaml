@@ -42,6 +42,47 @@ entries:
       artifacthub.io/operator: "false"
     apiVersion: v2
     appVersion: 10.10.7
+    created: "2026-12-23T22:27:31.994572484Z"
+    description: Jellyfin is a Free Software Media System that puts you in control
+      of managing and streaming your media. It is an alternative to the proprietary
+      Emby and Plex, to provide media from a dedicated server to end-user devices
+      via multiple apps.
+    digest: 2b8113b8da0d7cb0b769ba67a18b6bc3feb1a11f86b49576cbe25a2476e7a3d9
+    home: https://someadmin.com/helm-charts/jellyfin
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - jellyfin
+    - nzb
+    - usenet
+    - indexer
+    - download
+    - someadmin
+    - media
+    - server
+    - streaming
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: jellyfin
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    - https://jellyfin.video/
+    - https://github.com/jellyfin/jellyfin
+    - https://docs.linuxserver.io/images/docker-jellyfin/
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/jellyfin-1.0.2/jellyfin-1.0.2.tgz
+    version: 1.0.2
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/jellyfin
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/jellyfin
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    appVersion: 10.10.7
     created: "2025-09-27T21:28:00.194010198Z"
     description: Jellyfin is a Free Software Media System that puts you in control
       of managing and streaming your media. It is an alternative to the proprietary
@@ -125,6 +166,43 @@ entries:
       artifacthub.io/operator: "false"
     apiVersion: v2
     appVersion: 1.43.6
+    created: "2026-12-23T22:27:32.24293948Z"
+    description: Plex Media Server organises your films, TV, music and photos and
+      streams them from a dedicated server to apps on phones, TVs, browsers and other
+      devices.
+    digest: 6fd483f12abedd3cfcdecbdb1fc7d9fc6cba1b8421b8ea84c892c0fb13c08f1c
+    home: https://someadmin.com/helm-charts/plex
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - plex
+    - usenet
+    - someadmin
+    - media
+    - server
+    - streaming
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: plex
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    - https://www.plex.tv/
+    - https://github.com/linuxserver/docker-plex
+    - https://docs.linuxserver.io/images/docker-plex/
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/plex-1.0.2/plex-1.0.2.tgz
+    version: 1.0.2
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/plex
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/plex
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    appVersion: 1.43.6
     created: "2026-12-23T09:02:50.90165694Z"
     description: Plex Media Server organises your films, TV, music and photos and
       streams them from a dedicated server to apps on phones, TVs, browsers and other
@@ -154,6 +232,45 @@ entries:
     - https://github.com/someadmin-org/helm-charts/releases/download/plex-1.0.0/plex-1.0.0.tgz
     version: 1.0.0
   prowlarr:
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/prowlarr
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/prowlarr
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    appVersion: 2.0.5
+    created: "2026-12-23T22:27:32.456335529Z"
+    description: Prowlarr is a indexer manager/proxy built on the popular arr .net/reactjs
+      base stack to integrate with your various PVR apps. Prowlarr supports both Torrent
+      Trackers and Usenet Indexers. It integrates seamlessly with Sonarr, Radarr,
+      Lidarr, and Readarr offering complete management of your indexers with no per
+      app Indexer setup required (we do it all).
+    digest: 1ff9eb18d43f2d5261f3fa4bf7a567b99fd3d6f2eaa9ba975293ddbd2aed489c
+    home: https://someadmin.com/helm-charts/prowlarr
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - prowlarr
+    - nzb
+    - usenet
+    - indexer
+    - download
+    - someadmin
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: prowlarr
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    - https://prowlarr.com/
+    - https://github.com/Prowlarr/Prowlarr
+    - https://docs.linuxserver.io/images/docker-prowlarr/
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/prowlarr-1.0.2/prowlarr-1.0.2.tgz
+    version: 1.0.2
   - annotations:
       artifacthub.io/licenses: MIT
       artifacthub.io/links.home: https://someadmin.com/helm-charts/prowlarr
@@ -242,6 +359,47 @@ entries:
       artifacthub.io/operator: "false"
     apiVersion: v2
     appVersion: 2.0.5
+    created: "2026-12-23T22:27:32.671277675Z"
+    description: Radarr is a movie collection manager for Usenet and BitTorrent users.
+      It can monitor multiple RSS feeds for new movies and will interface with clients
+      and indexers to grab, sort, and rename them. It can also be configured to automatically
+      upgrade the quality of existing files in the library when a better quality format
+      becomes available. Note that only one type of a given movie is supported. If
+      you want both a 4k version and 1080p version of a given movie you will need
+      multiple instances.
+    digest: 1cc985fe59fb2f2df75d771e209e7af15a4798d9d7a703d0572b8a289e708191
+    home: https://someadmin.com/helm-charts/radarr
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - radarr
+    - nzb
+    - usenet
+    - indexer
+    - download
+    - someadmin
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: radarr
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    - https://radarr.video/
+    - https://github.com/Radarr/Radarr
+    - https://docs.linuxserver.io/images/docker-radarr/
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/radarr-1.0.2/radarr-1.0.2.tgz
+    version: 1.0.2
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/radarr
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/radarr
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    appVersion: 2.0.5
     created: "2025-09-27T18:20:01.672732099Z"
     description: Radarr is a movie collection manager for Usenet and BitTorrent users.
       It can monitor multiple RSS feeds for new movies and will interface with clients
@@ -275,6 +433,41 @@ entries:
     - https://github.com/someadmin-org/helm-charts/releases/download/radarr-1.0.0/radarr-1.0.0.tgz
     version: 1.0.0
   sabnzbd:
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/sabnzbd
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/sabnzbd
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    appVersion: 4.5.3
+    created: "2026-12-23T22:27:32.898493998Z"
+    description: Sabnzbd makes Usenet as simple and streamlined as possible by automating
+      everything we can. All you have to do is add an .nzb. SABnzbd takes over from
+      there, where it will be automatically downloaded, verified, repaired, extracted
+      and filed away with zero human interaction.
+    digest: 3161ba8b579c6eeb419e5671c1c7626f2daa5c7ce0ec65ec26e28685bcfe6aa9
+    home: https://someadmin.com/helm-charts/sabnzbd
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - sabnzbd
+    - nzb
+    - usenet
+    - download
+    - someadmin
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: sabnzbd
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    - https://sabnzbd.org/
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/sabnzbd-1.0.2/sabnzbd-1.0.2.tgz
+    version: 1.0.2
   - annotations:
       artifacthub.io/licenses: MIT
       artifacthub.io/links.home: https://someadmin.com/helm-charts/sabnzbd
@@ -352,6 +545,45 @@ entries:
       artifacthub.io/operator: "false"
     apiVersion: v2
     appVersion: 4.0.5
+    created: "2026-12-23T22:27:33.125334653Z"
+    description: Sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users.
+      It can monitor multiple RSS feeds for new episodes of your favorite shows and
+      will grab, sort and rename them. It can also be configured to automatically
+      upgrade the quality of files already downloaded when a better quality format
+      becomes available.
+    digest: 24142bfe8d66089925afe1802dc9692dbe801955db0228e47b48495c2c745ef5
+    home: https://someadmin.com/helm-charts/sonarr
+    icon: https://someadmin.com/images/someadmin-logo.png
+    keywords:
+    - sonarr
+    - nzb
+    - usenet
+    - indexer
+    - download
+    - someadmin
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: sonarr
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    - https://sonarr.tv/
+    - https://github.com/Sonarr/Sonarr
+    - https://docs.linuxserver.io/images/docker-sonarr/
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/sonarr-1.0.2/sonarr-1.0.2.tgz
+    version: 1.0.2
+  - annotations:
+      artifacthub.io/licenses: MIT
+      artifacthub.io/links.home: https://someadmin.com/helm-charts/sonarr
+      artifacthub.io/links.logo: https://someadmin.com/images/someadmin-logo.png
+      artifacthub.io/links.maintainers: https://someadmin.com/helm-charts
+      artifacthub.io/links.source: https://github.com/someadmin-org/helm-charts/tree/main/charts/sonarr
+      artifacthub.io/operator: "false"
+    apiVersion: v2
+    appVersion: 4.0.5
     created: "2025-09-28T04:19:03.635376158Z"
     description: Sonarr (formerly NZBdrone) is a PVR for usenet and bittorrent users.
       It can monitor multiple RSS feeds for new episodes of your favorite shows and
@@ -382,4 +614,4 @@ entries:
     urls:
     - https://github.com/someadmin-org/helm-charts/releases/download/sonarr-1.0.0/sonarr-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-23T12:10:43.938350771Z"
+generated: "2026-12-23T22:27:33.125366411Z"

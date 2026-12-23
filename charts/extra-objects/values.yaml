@@ -1,0 +1,24 @@
+# Default values for extra-objects.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# -- Replaces the chart name in the `app.kubernetes.io/name` label and in the generated name
+nameOverride: ""
+# -- Replaces the whole generated name, which is given to objects that don't set `metadata.name`
+fullnameOverride: ""
+
+# -- Kubernetes resources to create. Write each one as YAML, which is used exactly as written, or as a multi-line string, which can use Helm templating
+extraObjects: []
+  # - apiVersion: v1
+  #   kind: ConfigMap
+  #   metadata:
+  #     name: my-config
+  #   data:
+  #     key: value
+  # - |
+  #   apiVersion: v1
+  #   kind: ConfigMap
+  #   metadata:
+  #     name: {{ include "extra-objects.fullname" . }}-templated
+  #   data:
+  #     namespace: {{ .Release.Namespace }}

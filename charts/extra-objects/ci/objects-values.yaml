@@ -1,0 +1,28 @@
+# Used by chart-testing to install the chart with real objects
+extraObjects:
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: extra-objects-ci-plain
+      labels:
+        app.kubernetes.io/name: custom
+    data:
+      untouched: "{{ .password }}"
+  # No name, so it gets the chart's full name
+  - apiVersion: v1
+    kind: Service
+    spec:
+      ports:
+        - port: 80
+  - |
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: {{ include "extra-objects.fullname" . }}-one
+    data:
+      namespace: {{ .Release.Namespace }}
+    ---
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: {{ include "extra-objects.fullname" . }}-two

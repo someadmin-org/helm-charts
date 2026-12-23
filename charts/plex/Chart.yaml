@@ -1,0 +1,31 @@
+apiVersion: v2
+name: plex
+description: Plex Media Server organises your films, TV, music and photos and streams them from a dedicated server to apps on phones, TVs, browsers and other devices.
+appVersion: "1.43.6"
+version: 1.0.0
+kubeVersion: ">=1.19.0-0"
+home: https://someadmin.com/helm-charts/plex
+icon: https://someadmin.com/images/someadmin-logo.png
+sources:
+  - https://github.com/someadmin-org/helm-charts
+  - https://www.plex.tv/
+  - https://github.com/linuxserver/docker-plex
+  - https://docs.linuxserver.io/images/docker-plex/
+maintainers:
+  - name: someadmin
+    email: contact@someadmin.com
+type: application
+keywords:
+  - plex
+  - usenet
+  - someadmin
+  - media
+  - server
+  - streaming
+annotations:
+  "artifacthub.io/operator": "false"
+  "artifacthub.io/licenses": "MIT"
+  "artifacthub.io/links.logo": https://someadmin.com/images/someadmin-logo.png
+  "artifacthub.io/links.home": https://someadmin.com/helm-charts/plex
+  "artifacthub.io/links.maintainers": https://someadmin.com/helm-charts
+  "artifacthub.io/links.source": "https://github.com/someadmin-org/helm-charts/tree/main/charts/plex"

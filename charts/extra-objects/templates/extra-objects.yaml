@@ -1,0 +1,43 @@
+{{- $labels := include "extra-objects.labels" . | fromYaml }}
+{{- $seen := dict }}
+{{- range $index, $entry := .Values.extraObjects }}
+{{- /* A string is templated and may hold several documents. Anything else is used as written. */}}
+{{- $documents := list $entry }}
+{{- if kindIs "string" $entry }}
+{{- $documents = regexSplit "(?m)^---.*$" (tpl $entry $) -1 }}
+{{- end }}
+{{- range $document := $documents }}
+{{- $object := $document }}
+{{- if kindIs "string" $document }}
+{{- $object = fromYaml $document }}
+{{- if hasKey $object "Error" }}
+{{- fail (printf "extraObjects[%d] is not valid YAML: %s" $index $object.Error) }}
+{{- end }}
+{{- end }}
+{{- if $object }}
+{{- if not (kindIs "map" $object) }}
+{{- fail (printf "extraObjects[%d] must be a Kubernetes resource" $index) }}
+{{- end }}
+{{- if not (and $object.apiVersion $object.kind) }}
+{{- fail (printf "extraObjects[%d] must set apiVersion and kind" $index) }}
+{{- end }}
+{{- $object = deepCopy $object }}
+{{- $metadata := $object.metadata | default dict }}
+{{- if not (or $metadata.name $metadata.generateName) }}
+{{- $_ := set $metadata "name" (include "extra-objects.fullname" $) }}
+{{- end }}
+{{- if $metadata.name }}
+{{- $id := printf "%s %s %s/%s" $object.apiVersion $object.kind ($metadata.namespace | default $.Release.Namespace) $metadata.name }}
+{{- if hasKey $seen $id }}
+{{- fail (printf "extraObjects[%d] is a duplicate: %s. Give each one its own metadata.name" $index $id) }}
+{{- end }}
+{{- $_ := set $seen $id true }}
+{{- end }}
+{{- /* Labels set on the object win over the chart's */}}
+{{- $_ := set $metadata "labels" (merge (dict) ($metadata.labels | default dict) $labels) }}
+{{- $_ := set $object "metadata" $metadata }}
+---
+{{ toYaml $object }}
+{{- end }}
+{{- end }}
+{{- end }}

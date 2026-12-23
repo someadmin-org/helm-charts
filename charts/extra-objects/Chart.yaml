@@ -1,0 +1,26 @@
+apiVersion: v2
+name: extra-objects
+description: Creates any Kubernetes resources you define in the values file, for things other charts have no option for.
+version: 1.0.0
+kubeVersion: ">=1.19.0-0"
+home: https://someadmin.com/helm-charts/extra-objects
+icon: https://someadmin.com/images/someadmin-logo.png
+sources:
+  - https://github.com/someadmin-org/helm-charts
+maintainers:
+  - name: someadmin
+    email: contact@someadmin.com
+type: application
+keywords:
+  - extra-objects
+  - raw
+  - manifests
+  - resources
+  - someadmin
+annotations:
+  "artifacthub.io/operator": "false"
+  "artifacthub.io/licenses": "MIT"
+  "artifacthub.io/links.logo": https://someadmin.com/images/someadmin-logo.png
+  "artifacthub.io/links.home": https://someadmin.com/helm-charts/extra-objects
+  "artifacthub.io/links.maintainers": https://someadmin.com/helm-charts
+  "artifacthub.io/links.source": "https://github.com/someadmin-org/helm-charts/tree/main/charts/extra-objects"

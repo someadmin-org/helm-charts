@@ -1,0 +1,59 @@
+{{ template "chart.header" . }}
+{{ template "chart.deprecationWarning" . }}
+
+{{ template "chart.badgesSection" . }}
+
+{{ template "chart.description" . }}
+
+{{ template "chart.homepageLine" . }}
+
+## Usage
+
+List the resources under `extraObjects`:
+
+```yaml
+extraObjects:
+  # Used exactly as written, so any {{ "{{ }}" }} inside is left alone
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: my-config
+    data:
+      key: value
+
+  # A string can use Helm templating
+  - |
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: {{ "{{ include \"extra-objects.fullname\" . }}" }}-templated
+    data:
+      namespace: {{ "{{ .Release.Namespace }}" }}
+```
+
+- Resources without a `metadata.name` get the chart's full name. Two of the same kind can't share a name, so the chart fails if they do.
+- The standard Helm labels are added to every resource. Labels you set yourself win.
+
+### Using it more than once
+
+Install the chart once per purpose, each with its own release name and values file. Set `fullnameOverride` to choose the name given to unnamed resources:
+
+```yaml
+fullnameOverride: cloudflare-api-token
+
+extraObjects:
+  - apiVersion: external-secrets.io/v1
+    kind: ExternalSecret
+    spec:
+      # ...
+```
+
+{{ template "chart.maintainersSection" . }}
+
+{{ template "chart.sourcesSection" . }}
+
+{{ template "chart.requirementsSection" . }}
+
+{{ template "chart.valuesSection" . }}
+
+{{ template "helm-docs.versionFooter" . }}

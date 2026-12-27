@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "nameOverride": { "type": "string" },
+    "fullnameOverride": { "type": "string" },
+    "deployment": { "$ref": "#/definitions/resource" },
+    "service": { "$ref": "#/definitions/resource" },
+    "ingress": { "$ref": "#/definitions/resource" },
+    "extraObjects": {
+      "type": "array",
+      "items": {
+        "type": ["object", "string"],
+        "required": ["apiVersion", "kind"],
+        "properties": {
+          "apiVersion": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 },
+          "metadata": { "$ref": "#/definitions/metadata" }
+        }
+      }
+    },
+    "serviceAccount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "create": { "type": "boolean" },
+        "metadata": { "$ref": "#/definitions/metadata" },
+        "automountServiceAccountToken": { "type": "boolean" },
+        "imagePullSecrets": { "type": "array" },
+        "secrets": { "type": "array" }
+      }
+    }
+  },
+  "definitions": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "metadata": { "$ref": "#/definitions/metadata" },
+        "spec": { "type": "object" }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "labels": { "$ref": "#/definitions/stringMap" },
+        "annotations": { "$ref": "#/definitions/stringMap" }
+      }
+    },
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

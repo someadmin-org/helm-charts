@@ -1,0 +1,34 @@
+{{- if .Values.ingress.enabled }}
+{{- $spec := deepCopy .Values.ingress.spec }}
+{{- if not (or $spec.rules $spec.defaultBackend) }}
+  {{- fail "set ingress.spec.rules or ingress.spec.defaultBackend when enabling Ingress" }}
+{{- end }}
+{{- $service := .Values.service }}
+{{- $ports := $service.spec.ports | default list }}
+{{- $backend := dict }}
+{{- if and $service.enabled (eq (len $ports) 1) }}
+  {{- $name := default (include "universal.fullname" .) $service.metadata.name }}
+  {{- $port := first $ports }}
+  {{- $ref := dict "number" $port.port }}
+  {{- if $port.name }}
+    {{- $ref = dict "name" $port.name }}
+  {{- end }}
+  {{- $backend = dict "service" (dict "name" $name "port" $ref) }}
+{{- end }}
+{{- range $rule := $spec.rules }}
+  {{- range $path := $rule.http.paths }}
+    {{- if not $path.backend }}
+      {{- if not $backend }}
+        {{- fail "set an explicit backend for each Ingress path or enable a Service with exactly one port" }}
+      {{- end }}
+      {{- $_ := set $path "backend" $backend }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  {{- include "universal.metadata" (dict "root" . "metadata" .Values.ingress.metadata) | nindent 2 }}
+spec:
+  {{- toYaml $spec | nindent 2 }}
+{{- end }}

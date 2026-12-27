@@ -1,0 +1,73 @@
+# All resources are optional. See examples/ for complete values files.
+# By default the name is <release>-<chart>, or just <release> if it contains
+# the chart name. Override an individual resource with its metadata.name.
+nameOverride: ""
+fullnameOverride: ""
+
+deployment:
+  enabled: false
+  metadata: {}
+  # Replace {} with a DeploymentSpec. Selector and pod labels are automatic.
+  spec: {}
+    # replicas: 1
+    # template:
+    #   spec:
+    #     containers:
+    #       - name: app
+    #         image: example/app:1.0
+    #         env:
+    #           - name: LOG_LEVEL
+    #             value: "info"
+    #         ports:
+    #           - name: http
+    #             containerPort: 8080
+
+service:
+  enabled: false
+  metadata: {}
+  # Replace {} with a ServiceSpec. By default it selects the Deployment's pods.
+  spec: {}
+    # ports:
+    #   - name: http
+    #     port: 80
+    #     targetPort: http
+
+ingress:
+  enabled: false
+  metadata: {}
+  # Replace {} with an IngressSpec. For a single-port Service, omit backend
+  # to route to that port automatically.
+  spec: {}
+    # rules:
+    #   - host: app.example.com
+    #     http:
+    #       paths:
+    #         - path: /
+    #           pathType: Prefix
+
+serviceAccount:
+  create: false
+  metadata: {}
+  # Optional Kubernetes ServiceAccount fields, for example:
+  # automountServiceAccountToken: false
+  # imagePullSecrets:
+  #   - name: registry
+
+# Additional Kubernetes resources, including custom resources.
+# Maps are literal. Helm evaluates strings as templates in the release context.
+extraObjects: []
+  # - apiVersion: cert-manager.io/v1
+  #   kind: Certificate
+  #   spec:
+  #     secretName: app-tls
+  #     dnsNames: [app.example.com]
+  #     issuerRef:
+  #       kind: ClusterIssuer
+  #       name: my-issuer
+  # - |
+  #   apiVersion: v1
+  #   kind: ConfigMap
+  #   metadata:
+  #     name: {{ include "universal.fullname" . }}-config
+  #   data:
+  #     namespace: {{ .Release.Namespace | quote }}

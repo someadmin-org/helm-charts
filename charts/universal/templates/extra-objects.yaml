@@ -1,0 +1,62 @@
+{{- if .Values.extraObjects }}
+{{- $labels := include "universal.labels" . | fromYaml }}
+{{- $seen := dict }}
+{{- /* Reserve identities already rendered by the built-in templates. */}}
+{{- $builtins := dict
+  "apps/v1 Deployment" .Values.deployment
+  "v1 Service" .Values.service
+  "networking.k8s.io/v1 Ingress" .Values.ingress
+  "v1 ServiceAccount" .Values.serviceAccount
+}}
+{{- range $kind, $resource := $builtins }}
+  {{- if or $resource.enabled $resource.create }}
+    {{- $name := default (include "universal.fullname" $) $resource.metadata.name }}
+    {{- $namespace := default $.Release.Namespace $resource.metadata.namespace }}
+    {{- $_ := set $seen (printf "%s %s/%s" $kind $namespace $name) true }}
+  {{- end }}
+{{- end }}
+{{- range $index, $entry := .Values.extraObjects }}
+  {{- /* A string is templated and may hold several documents. Anything else is used as written. */}}
+  {{- $documents := list $entry }}
+  {{- if kindIs "string" $entry }}
+    {{- $documents = regexSplit "(?m)^---.*$" (tpl $entry $) -1 }}
+  {{- end }}
+  {{- range $document := $documents }}
+    {{- $object := $document }}
+    {{- if kindIs "string" $document }}
+      {{- $object = fromYaml $document }}
+      {{- if hasKey $object "Error" }}
+        {{- fail (printf "extraObjects[%d] is not valid YAML: %s" $index $object.Error) }}
+      {{- end }}
+    {{- end }}
+    {{- if $object }}
+      {{- if not (kindIs "map" $object) }}
+        {{- fail (printf "extraObjects[%d] must be a Kubernetes resource" $index) }}
+      {{- end }}
+      {{- if not (and (kindIs "string" $object.apiVersion) $object.apiVersion (kindIs "string" $object.kind) $object.kind) }}
+        {{- fail (printf "extraObjects[%d] must set apiVersion and kind to non-empty strings" $index) }}
+      {{- end }}
+      {{- $object = deepCopy $object }}
+      {{- $metadata := $object.metadata | default dict }}
+      {{- if not (kindIs "map" $metadata) }}
+        {{- fail (printf "extraObjects[%d].metadata must be a map" $index) }}
+      {{- end }}
+      {{- if not (or $metadata.name $metadata.generateName) }}
+        {{- $_ := set $metadata "name" (include "universal.fullname" $) }}
+      {{- end }}
+      {{- if $metadata.name }}
+        {{- $id := printf "%s %s %s/%s" $object.apiVersion $object.kind ($metadata.namespace | default $.Release.Namespace) $metadata.name }}
+        {{- if hasKey $seen $id }}
+          {{- fail (printf "extraObjects[%d] is a duplicate: %s. Give each one its own metadata.name" $index $id) }}
+        {{- end }}
+        {{- $_ := set $seen $id true }}
+      {{- end }}
+      {{- /* Labels set on the object win over the chart's */}}
+      {{- $_ := set $metadata "labels" (mustMergeOverwrite (deepCopy $labels) ($metadata.labels | default dict)) }}
+      {{- $_ := set $object "metadata" $metadata }}
+---
+{{ toYaml $object }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}

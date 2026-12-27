@@ -1,0 +1,14 @@
+.DS_Store
+.git/
+.gitignore
+.idea/
+.vscode/
+*.tgz
+*.swp
+*.bak
+*.tmp
+*.orig
+*~
+ci/
+# The README header is only needed in the repository.
+assets/universal.png

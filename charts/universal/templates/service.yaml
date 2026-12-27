@@ -1,0 +1,19 @@
+{{- if .Values.service.enabled }}
+{{- $spec := deepCopy .Values.service.spec }}
+{{- if and (not $spec.ports) (ne $spec.type "ExternalName") (ne $spec.clusterIP "None") }}
+  {{- fail "service.spec.ports is required unless the Service is headless or ExternalName" }}
+{{- end }}
+{{- if and .Values.deployment.enabled (not (hasKey $spec "selector")) (ne $spec.type "ExternalName") }}
+  {{- $selector := .Values.deployment.spec.selector | default dict }}
+  {{- if $selector.matchExpressions }}
+    {{- fail "set service.spec.selector explicitly when the Deployment selector uses matchExpressions" }}
+  {{- end }}
+  {{- $_ := set $spec "selector" (default (include "universal.selectorLabels" . | fromYaml) $selector.matchLabels) }}
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  {{- include "universal.metadata" (dict "root" . "metadata" .Values.service.metadata) | nindent 2 }}
+spec:
+  {{- toYaml $spec | nindent 2 }}
+{{- end }}

@@ -1,0 +1,66 @@
+nameOverride: example-deployment
+
+deployment:
+  enabled: true
+  spec:
+    replicas: 1
+    template:
+      spec:
+        automountServiceAccountToken: false
+        securityContext:
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        containers:
+          - name: web
+            image: ghcr.io/example/app:latest
+            imagePullPolicy: Always
+            env:
+              - name: APP_DEBUG
+                value: "false"
+            ports:
+              - name: http
+                containerPort: 8080
+              - name: metrics
+                containerPort: 9090
+            readinessProbe:
+              httpGet:
+                path: /
+                port: http
+            livenessProbe:
+              httpGet:
+                path: /healthz
+                port: http
+            securityContext:
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+
+service:
+  enabled: true
+  spec:
+    type: ClusterIP
+    ports:
+      - name: http
+        port: 80
+        targetPort: http
+
+ingress:
+  enabled: true
+  spec:
+    rules:
+      - host: www.example.com
+        http:
+          paths:
+            - path: /
+              pathType: Prefix
+      - host: example.com
+        http:
+          paths:
+            - path: /
+              pathType: Prefix
+
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false

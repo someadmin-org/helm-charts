@@ -1,0 +1,12 @@
+apiVersion: v2
+name: universal
+description: Deploy applications with a choice of Kubernetes resources.
+type: application
+version: 1.0.0
+kubeVersion: ">=1.19.0-0"
+icon: https://someadmin.com/images/someadmin-logo.png
+sources:
+  - https://github.com/someadmin-org/helm-charts
+maintainers:
+  - name: someadmin
+    email: contact@someadmin.com

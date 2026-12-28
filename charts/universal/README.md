@@ -1,22 +1,24 @@
 # universal
 
-![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 1.1.0](https://img.shields.io/badge/Version-1.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 <img src="assets/universal.png" alt="Universal" width="520">
 
-Deploy any combination of a Deployment, Service, Ingress and ServiceAccount.
-Use [extraObjects](#extra-objects) for other Kubernetes resources, including
-custom resources. Everything is optional. The default [values.yaml](values.yaml)
-renders no resources.
+Deploy any combination of a Deployment, DaemonSet, ConfigMap, Service, Ingress
+and ServiceAccount. Use [extraObjects](#extra-objects) for other Kubernetes
+resources, including custom resources. Everything is optional. The default
+[values.yaml](values.yaml) renders no resources.
 
-## Try the example
+## Try the examples
 
-The [deployment example](examples/deployment.yaml) enables all four built-in
-resources. The Service exposes HTTP on port 80 and targets port 8080. Metrics
-stay on pod port 9090. Preview the manifests from the repository root.
+The [deployment example](examples/deployment.yaml) enables Deployment, Service,
+Ingress and ServiceAccount. The [daemonset example](examples/daemonset.yaml)
+enables DaemonSet, ConfigMap, Service and ServiceAccount (configured for
+`local-path-exporter`). Preview either from the repository root.
 
 ```sh
 helm template demo ./charts/universal -f ./charts/universal/examples/deployment.yaml
+helm template demo ./charts/universal -f ./charts/universal/examples/daemonset.yaml
 ```
 
 Replace the example image and hosts before installing. Use the same
@@ -59,9 +61,11 @@ Helm replaces lists when layering values files, so include the full
 | Switch | Default behavior when enabled |
 | --- | --- |
 | `deployment.enabled` | Generates a selector from the app name and release name. Copies `spec.selector.matchLabels` to the pod labels, taking precedence over conflicting labels. |
-| `service.enabled` | Selects the Deployment's pods when present. Set `service.spec.selector` for a custom selector or `{}` for a selectorless Service. Services of type `ExternalName` get no automatic selector. |
+| `daemonSet.enabled` | Same selector, pod label, ServiceAccount, and ConfigMap checksum behavior as `deployment`. |
+| `configMap.enabled` | Creates a ConfigMap from native `data`, `binaryData`, and `immutable` fields. Adds a `checksum/config` pod annotation on enabled Deployment/DaemonSet pods unless you specify one, triggering rollouts when data changes. |
+| `service.enabled` | Selects the Deployment's or DaemonSet's pods when one is present. Set `service.spec.selector` explicitly when both are enabled, for a custom selector, or `{}` for a selectorless Service. Services of type `ExternalName` get no automatic selector. |
 | `ingress.enabled` | Fills in missing path backends when the chart creates a single-port Service. Otherwise, supply a Kubernetes `backend` on each path or use `ingress.spec.defaultBackend` alone. |
-| `serviceAccount.create` | Creates an account and assigns it to the Deployment unless the pod specifies `serviceAccountName`. Put `automountServiceAccountToken`, `imagePullSecrets` and `secrets` directly under `serviceAccount`. |
+| `serviceAccount.create` | Creates an account and assigns it to the Deployment/DaemonSet unless the pod specifies `serviceAccountName`. Put `automountServiceAccountToken`, `imagePullSecrets` and `secrets` directly under `serviceAccount`. |
 
 The default resource name is `<release>-<chart>`. If the release name
 already contains the chart name, the release name is used as-is.

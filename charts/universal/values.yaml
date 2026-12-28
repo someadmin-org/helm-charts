@@ -22,10 +22,34 @@ deployment:
     #           - name: http
     #             containerPort: 8080
 
+daemonSet:
+  enabled: false
+  metadata: {}
+  # Replace {} with a DaemonSetSpec. Selector and pod labels are automatic.
+  spec: {}
+    # template:
+    #   spec:
+    #     containers:
+    #       - name: agent
+    #         image: example/agent:1.0
+    #         ports:
+    #           - name: metrics
+    #             containerPort: 9101
+
+configMap:
+  enabled: false
+  metadata: {}
+  # Optional Kubernetes ConfigMap fields, for example:
+  # immutable: false
+  # data:
+  #   config.yaml: |
+  #     key: value
+  # binaryData: {}
+
 service:
   enabled: false
   metadata: {}
-  # Replace {} with a ServiceSpec. By default it selects the Deployment's pods.
+  # Replace {} with a ServiceSpec. By default it selects the Deployment's or DaemonSet's pods.
   spec: {}
     # ports:
     #   - name: http

@@ -1,0 +1,9 @@
+{{- if .Values.configMap.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  {{- include "universal.metadata" (dict "root" . "metadata" .Values.configMap.metadata) | nindent 2 }}
+{{- with pick .Values.configMap "immutable" "data" "binaryData" }}
+{{ toYaml . }}
+{{- end }}
+{{- end }}

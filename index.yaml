@@ -616,6 +616,22 @@ entries:
     version: 1.0.0
   universal:
   - apiVersion: v2
+    created: "2026-12-28T22:24:39.649258975Z"
+    description: Deploy applications with a choice of Kubernetes resources.
+    digest: fb2ce4120d9337e76d82f91117fcf93b79627286ef5206c451989fe5e14e326e
+    icon: https://someadmin.com/images/someadmin-logo.png
+    kubeVersion: '>=1.19.0-0'
+    maintainers:
+    - email: contact@someadmin.com
+      name: someadmin
+    name: universal
+    sources:
+    - https://github.com/someadmin-org/helm-charts
+    type: application
+    urls:
+    - https://github.com/someadmin-org/helm-charts/releases/download/universal-1.1.0/universal-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
     created: "2026-12-27T18:12:23.666466936Z"
     description: Deploy applications with a choice of Kubernetes resources.
     digest: 98c1e1eb0162f7a0ab296e7eeb78995b4026370399bad740fec2db93fcd2a2d1
@@ -631,4 +647,4 @@ entries:
     urls:
     - https://github.com/someadmin-org/helm-charts/releases/download/universal-1.0.0/universal-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-27T18:12:23.666497633Z"
+generated: "2026-12-28T22:24:39.649293737Z"

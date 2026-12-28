@@ -1,0 +1,129 @@
+nameOverride: local-path-exporter
+fullnameOverride: local-path-exporter
+
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+
+configMap:
+  enabled: true
+  data:
+    config.yaml: |
+      refresh_interval: "60s"
+      apparent_size: false
+      log_level: "info"
+      targets:
+        - scan_path: "/data/targets/k3s-storage"
+          host_path: "/var/lib/rancher/k3s/storage"
+          pvc_pattern: "pvc-*_{pvc_namespace}_{pvc_name}"
+        - scan_path: "/data/targets/data"
+          host_path: "/mnt/data"
+          pvc_namespace: "default"
+          pvc_name: "data"
+
+daemonSet:
+  enabled: true
+  spec:
+    updateStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxUnavailable: 1
+    template:
+      metadata:
+        annotations:
+          prometheus.io/scrape: "true"
+          prometheus.io/port: "9101"
+          prometheus.io/path: "/metrics"
+      spec:
+        containers:
+          - name: local-path-exporter
+            image: ghcr.io/sculley/local-path-exporter:1.0.0
+            imagePullPolicy: IfNotPresent
+            securityContext:
+              readOnlyRootFilesystem: true
+              allowPrivilegeEscalation: false
+              runAsUser: 0
+              capabilities:
+                drop: ["ALL"]
+                add: ["DAC_READ_SEARCH"]
+            env:
+              - name: CONFIG_FILE
+                value: /etc/local-path-exporter/config.yaml
+              - name: LISTEN_ADDRESS
+                value: "0.0.0.0:9101"
+              - name: NODE_NAME
+                valueFrom:
+                  fieldRef:
+                    fieldPath: spec.nodeName
+            ports:
+              - name: metrics
+                containerPort: 9101
+                protocol: TCP
+            livenessProbe:
+              httpGet:
+                path: /healthz
+                port: metrics
+              initialDelaySeconds: 5
+              periodSeconds: 30
+            readinessProbe:
+              httpGet:
+                path: /readyz
+                port: metrics
+              initialDelaySeconds: 5
+              periodSeconds: 10
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                cpu: 100m
+                memory: 64Mi
+            volumeMounts:
+              - name: config
+                mountPath: /etc/local-path-exporter
+                readOnly: true
+              - name: k3s-storage
+                mountPath: /data/targets/k3s-storage
+                readOnly: true
+              - name: data
+                mountPath: /data/targets/data
+                readOnly: true
+        volumes:
+          - name: config
+            configMap:
+              name: local-path-exporter
+          - name: k3s-storage
+            hostPath:
+              path: /var/lib/rancher/k3s/storage
+              type: Directory
+          - name: data
+            hostPath:
+              path: /mnt/data
+              type: Directory
+
+service:
+  enabled: true
+  spec:
+    type: ClusterIP
+    ports:
+      - name: metrics
+        port: 9101
+        targetPort: metrics
+        protocol: TCP
+
+# Optional: uncomment if using kube-prometheus-stack / Prometheus Operator.
+# extraObjects:
+#   - |
+#     apiVersion: monitoring.coreos.com/v1
+#     kind: ServiceMonitor
+#     metadata:
+#       name: {{ include "universal.fullname" . }}
+#     spec:
+#       selector:
+#         matchLabels:
+#           {{- include "universal.selectorLabels" . | nindent 6 }}
+#       endpoints:
+#         - port: metrics
+#           path: /metrics
+#           interval: 60s
+#           honorLabels: true

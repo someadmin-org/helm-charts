@@ -5,6 +5,18 @@
     "nameOverride": { "type": "string" },
     "fullnameOverride": { "type": "string" },
     "deployment": { "$ref": "#/definitions/resource" },
+    "daemonSet": { "$ref": "#/definitions/resource" },
+    "configMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "metadata": { "$ref": "#/definitions/metadata" },
+        "immutable": { "type": "boolean" },
+        "data": { "$ref": "#/definitions/stringMap" },
+        "binaryData": { "$ref": "#/definitions/stringMap" }
+      }
+    },
     "service": { "$ref": "#/definitions/resource" },
     "ingress": { "$ref": "#/definitions/resource" },
     "extraObjects": {

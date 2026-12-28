@@ -1,0 +1,41 @@
+# Exercise DaemonSet, ConfigMap, Service, and ServiceAccount together in CI.
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+
+configMap:
+  enabled: true
+  metadata:
+    name: universal-ci-daemonset-config
+  data:
+    app.conf: |
+      mode=ci
+
+daemonSet:
+  enabled: true
+  spec:
+    template:
+      spec:
+        containers:
+          - name: agent
+            image: busybox:1.37
+            command: ["sh", "-c", "test -f /etc/config/app.conf && sleep 3600"]
+            ports:
+              - name: http
+                containerPort: 8080
+            volumeMounts:
+              - name: config
+                mountPath: /etc/config
+                readOnly: true
+        volumes:
+          - name: config
+            configMap:
+              name: universal-ci-daemonset-config
+
+service:
+  enabled: true
+  spec:
+    ports:
+      - name: http
+        port: 80
+        targetPort: http

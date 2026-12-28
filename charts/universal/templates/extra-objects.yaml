@@ -4,6 +4,8 @@
 {{- /* Reserve identities already rendered by the built-in templates. */}}
 {{- $builtins := dict
   "apps/v1 Deployment" .Values.deployment
+  "apps/v1 DaemonSet" .Values.daemonSet
+  "v1 ConfigMap" .Values.configMap
   "v1 Service" .Values.service
   "networking.k8s.io/v1 Ingress" .Values.ingress
   "v1 ServiceAccount" .Values.serviceAccount

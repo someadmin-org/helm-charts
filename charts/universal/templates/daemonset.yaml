@@ -1,0 +1,31 @@
+{{- if .Values.daemonSet.enabled }}
+{{- $spec := deepCopy .Values.daemonSet.spec }}
+{{- $template := $spec.template | default dict }}
+{{- $pod := $template.spec | default dict }}
+{{- if not $pod.containers }}
+  {{- fail "daemonSet.spec.template.spec.containers must contain at least one container" }}
+{{- end }}
+{{- if not $spec.selector }}
+  {{- $_ := set $spec "selector" (dict "matchLabels" (include "universal.selectorLabels" . | fromYaml)) }}
+{{- end }}
+{{- $labels := include "universal.labels" . | fromYaml }}
+{{- $metadata := mustMergeOverwrite (dict "labels" $labels) ($template.metadata | default dict) }}
+{{- /* Keep pod labels consistent with the DaemonSet's immutable selector. */}}
+{{- $_ := mustMergeOverwrite $metadata.labels ($spec.selector.matchLabels | default dict) }}
+{{- if .Values.configMap.enabled }}
+  {{- $annotations := merge ($metadata.annotations | default dict) (dict "checksum/config" (include (print $.Template.BasePath "/configmap.yaml") . | sha256sum)) }}
+  {{- $_ := set $metadata "annotations" $annotations }}
+{{- end }}
+{{- $_ := set $template "metadata" $metadata }}
+{{- if and .Values.serviceAccount.create (not (hasKey $pod "serviceAccountName")) }}
+  {{- $_ := set $pod "serviceAccountName" (default (include "universal.fullname" .) .Values.serviceAccount.metadata.name) }}
+{{- end }}
+{{- $_ := set $template "spec" $pod }}
+{{- $_ := set $spec "template" $template }}
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  {{- include "universal.metadata" (dict "root" . "metadata" .Values.daemonSet.metadata) | nindent 2 }}
+spec:
+  {{- toYaml $spec | nindent 2 }}
+{{- end }}
